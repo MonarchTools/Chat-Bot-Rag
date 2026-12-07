@@ -1,0 +1,810 @@
+2026-12-07 19:52:18,179 | INFO | gapgpt | Application starting...
+2026-12-07 19:52:18,228 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 19:53:17,356 | ERROR | gapgpt.gui | Connection test failed
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 114, in worker
+    api = GapGPTClient()
+  File "C:\Users\Monarch-83\Desktop\chat_bot\core\api_client.py", line 14, in __init__
+    raise ValueError("API Key تنظیم نشده است.")
+ValueError: API Key تنظیم نشده است.
+2026-12-07 19:53:17,373 | ERROR | gapgpt.gui | GUI connection status: failed
+2026-12-07 19:53:25,552 | ERROR | gapgpt.gui | Connection test failed
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 114, in worker
+    api = GapGPTClient()
+  File "C:\Users\Monarch-83\Desktop\chat_bot\core\api_client.py", line 14, in __init__
+    raise ValueError("API Key تنظیم نشده است.")
+ValueError: API Key تنظیم نشده است.
+2026-12-07 19:53:25,556 | ERROR | gapgpt.gui | GUI connection status: failed
+2026-12-07 19:56:54,590 | INFO | gapgpt | Application starting...
+2026-12-07 19:56:54,637 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 19:56:58,397 | ERROR | gapgpt.gui | Connection test failed
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 114, in worker
+    api = GapGPTClient()
+  File "C:\Users\Monarch-83\Desktop\chat_bot\core\api_client.py", line 14, in __init__
+    raise ValueError("API Key تنظیم نشده است.")
+ValueError: API Key تنظیم نشده است.
+2026-12-07 19:56:58,412 | ERROR | gapgpt.gui | GUI connection status: failed
+2026-12-07 19:59:24,617 | INFO | gapgpt | Application closed.
+2026-12-07 19:59:33,096 | INFO | gapgpt | Application starting...
+2026-12-07 19:59:33,140 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 19:59:34,337 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 19:59:35,326 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-12-07 19:59:35,329 | ERROR | gapgpt.gui | Connection test failed
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 115, in worker
+    result = api.test_connection()
+  File "C:\Users\Monarch-83\Desktop\chat_bot\core\api_client.py", line 31, in test_connection
+    response = self.client.chat.completions.create(
+        model=self.model,
+    ...<6 lines>...
+        max_tokens=30
+    )
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\openai\_base_client.py", line 1479, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\openai\_base_client.py", line 1253, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - No available channel for model نام_مدل_واقعی_GapGPT under group default (distributor) (request id: 202612071629401234208268268d9d6VF8C3QH2)
+2026-12-07 19:59:35,345 | ERROR | gapgpt.gui | GUI connection status: failed
+2026-12-07 20:01:40,672 | INFO | gapgpt | Application closed.
+2026-12-07 20:01:46,732 | INFO | gapgpt | Application starting...
+2026-12-07 20:01:46,779 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 20:01:48,793 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 20:01:49,881 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 20:01:49,887 | INFO | gapgpt.api | API connection successful.
+2026-12-07 20:01:49,889 | INFO | gapgpt.gui | GUI connection status: connected
+2026-12-07 20:01:56,105 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 20:01:57,306 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 20:01:57,310 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 20:02:06,402 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 20:02:08,049 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 20:02:08,050 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 20:07:00,986 | INFO | gapgpt | Application closed.
+2026-12-07 20:17:27,968 | INFO | gapgpt | Application starting...
+2026-12-07 20:19:12,090 | INFO | gapgpt | Application starting...
+2026-12-07 20:22:14,702 | INFO | gapgpt | Application starting...
+2026-12-07 20:22:14,743 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 20:23:02,050 | INFO | gapgpt | Application starting...
+2026-12-07 20:23:02,092 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 21:08:44,260 | INFO | gapgpt | Application starting...
+2026-12-07 21:08:44,300 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 21:09:15,586 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 21:09:15,965 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-07 21:09:16,182 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 21:09:16,398 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 21:09:16,399 | WARNING | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-07 21:09:16,474 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/modules.json?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2Fmodules.json=&etag=%22f7640f94e81bb7f4f04daf1668850b38763a13d9%22 "HTTP/1.1 200 OK"
+2026-12-07 21:09:16,694 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 21:09:16,773 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/config_sentence_transformers.json?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2Fconfig_sentence_transformers.json=&etag=%22b974b349cb2d419ada11181750a733ff82f291ad%22 "HTTP/1.1 200 OK"
+2026-12-07 21:09:16,792 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 21:09:16,999 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 21:09:17,082 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/README.md?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2FREADME.md=&etag=%226bedb7f3622d56b7020f33ab93f6996d33242043%22 "HTTP/1.1 200 OK"
+2026-12-07 21:09:17,314 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 21:09:17,391 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/sentence_bert_config.json?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2Fsentence_bert_config.json=&etag=%225fd10429389515d3e5cccdeda08cae5fea1ae82e%22 "HTTP/1.1 200 OK"
+2026-12-07 21:09:17,612 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-12-07 21:09:17,821 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 21:09:17,897 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/config.json?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2Fconfig.json=&etag=%22c06d5b49495f044e6380e68a60538be17a6bd5d1%22 "HTTP/1.1 200 OK"
+2026-12-07 21:09:18,153 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/model.safetensors "HTTP/1.1 302 Found"
+2026-12-07 21:09:21,833 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/xet-read-token/e8f8c211226b894fcb81acc59f3b34ba3efd5f42 "HTTP/1.1 200 OK"
+2026-12-07 21:47:59,072 | INFO | gapgpt | Application starting...
+2026-12-07 21:47:59,118 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 21:48:03,583 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 21:48:04,093 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 21:48:04,100 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 21:48:04,355 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/model.safetensors "HTTP/1.1 302 Found"
+2026-12-07 21:48:04,356 | WARNING | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-07 21:48:04,617 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/xet-read-token/e8f8c211226b894fcb81acc59f3b34ba3efd5f42 "HTTP/1.1 200 OK"
+2026-12-07 22:07:02,778 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-07 22:07:03,007 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-07 22:07:03,227 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-07 22:07:03,443 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 22:07:03,562 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer_config.json?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2Ftokenizer_config.json=&etag=%223c1b565ae10a15a1d0c31096f834af2fd9359e91%22 "HTTP/1.1 200 OK"
+2026-12-07 22:07:03,796 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 22:07:04,047 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 22:07:04,273 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer.json "HTTP/1.1 302 Found"
+2026-12-07 22:07:04,515 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/xet-read-token/e8f8c211226b894fcb81acc59f3b34ba3efd5f42 "HTTP/1.1 200 OK"
+2026-12-07 22:07:24,824 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer.model "HTTP/1.1 404 Not Found"
+2026-12-07 22:07:25,036 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-07 22:07:25,663 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 22:07:25,777 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/special_tokens_map.json?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2Fspecial_tokens_map.json=&etag=%222ea7ad0e45a9d1d1591782ba7e29a703d0758831%22 "HTTP/1.1 200 OK"
+2026-12-07 22:07:25,993 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-07 22:07:26,796 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 22:07:27,025 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-07 22:07:27,140 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/1_Pooling%2Fconfig.json?%2Fsentence-transformers%2Fparaphrase-multilingual-MiniLM-L12-v2%2Fresolve%2Fe8f8c211226b894fcb81acc59f3b34ba3efd5f42%2F1_Pooling%2Fconfig.json=&etag=%22d1514c3162bbe87b343f565fadc62e6c06f04f03%22 "HTTP/1.1 200 OK"
+2026-12-07 22:07:27,149 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 22:07:27,242 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 22:14:16,488 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 22:14:19,045 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:14:19,052 | INFO | gapgpt.api | API connection successful.
+2026-12-07 22:14:19,053 | INFO | gapgpt.gui.chat | GUI connection status: connected
+2026-12-07 22:14:24,072 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:14:25,873 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:14:25,874 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:14:46,989 | INFO | gapgpt | Application closed.
+2026-12-07 22:17:27,850 | INFO | gapgpt | Application starting...
+2026-12-07 22:17:27,891 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 22:17:27,896 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-07 22:17:27,950 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 22:19:33,794 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 22:19:35,155 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 22:19:35,158 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 22:19:36,012 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 22:19:36,228 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 22:19:37,020 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 22:19:37,089 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 22:19:37,090 | INFO | gapgpt.retriever | Rebuilt index with 0 chunks.
+2026-12-07 22:37:47,332 | INFO | gapgpt.knowledge | Saved 1 documents to knowledge base.
+2026-12-07 22:37:47,332 | INFO | gapgpt.knowledge | Added document: شرکت.docx (1 chunks)
+2026-12-07 22:37:47,372 | INFO | gapgpt.retriever | Added 1 chunks to index.
+2026-12-07 22:38:22,543 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:38:24,048 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:38:24,055 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:38:48,825 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:38:50,361 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:38:50,362 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:39:18,569 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:39:21,093 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:39:21,095 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:39:43,607 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:39:45,717 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:39:45,718 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:41:00,769 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:41:02,522 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:41:02,523 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:41:41,237 | INFO | gapgpt | Application closed.
+2026-12-07 22:51:45,961 | INFO | gapgpt | Application starting...
+2026-12-07 22:51:46,019 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 22:51:46,024 | INFO | gapgpt.knowledge | Loaded 1 documents from knowledge base.
+2026-12-07 22:51:46,032 | INFO | gapgpt.retriever | Loaded index with 1 chunks.
+2026-12-07 22:51:46,101 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 22:52:19,212 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 22:52:19,929 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 22:52:19,956 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 22:52:20,582 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 22:52:20,832 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 22:52:21,671 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 22:52:21,695 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 22:52:21,710 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:52:26,653 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:52:26,662 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:53:41,356 | INFO | gapgpt.retriever | Rebuilt index with 1 chunks.
+2026-12-07 22:54:24,553 | INFO | gapgpt.knowledge | Saved 2 documents to knowledge base.
+2026-12-07 22:54:24,553 | INFO | gapgpt.knowledge | Added document: شرکت.pdf (1 chunks)
+2026-12-07 22:54:24,585 | INFO | gapgpt.retriever | Added 1 chunks to index.
+2026-12-07 22:54:29,055 | INFO | gapgpt.retriever | Rebuilt index with 2 chunks.
+2026-12-07 22:54:37,865 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:54:39,806 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:54:39,808 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:55:24,528 | INFO | gapgpt.knowledge | Saved 3 documents to knowledge base.
+2026-12-07 22:55:24,528 | INFO | gapgpt.knowledge | Added document: New Text Document.txt (5 chunks)
+2026-12-07 22:55:24,625 | INFO | gapgpt.retriever | Added 5 chunks to index.
+2026-12-07 22:55:31,274 | INFO | gapgpt.retriever | Rebuilt index with 7 chunks.
+2026-12-07 22:55:38,287 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 22:55:40,302 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:55:40,305 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 22:59:52,469 | INFO | gapgpt | Application starting...
+2026-12-07 22:59:52,509 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 22:59:52,514 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 22:59:52,525 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 22:59:52,600 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 22:59:54,179 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 22:59:55,624 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 22:59:55,632 | INFO | gapgpt.api | API connection successful.
+2026-12-07 23:00:10,463 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:00:11,136 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:00:11,145 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:00:11,786 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:00:12,072 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:00:13,017 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:00:13,038 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:00:13,055 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:00:16,032 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:00:16,035 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:00:52,042 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:00:53,322 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:00:53,324 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:01:18,752 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:01:20,585 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:01:20,586 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:06:11,781 | INFO | gapgpt | Application closed.
+2026-12-07 23:08:29,226 | INFO | gapgpt | Application starting...
+2026-12-07 23:08:29,264 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:08:29,265 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:08:29,265 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:08:29,625 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:08:33,739 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 23:08:34,860 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:08:34,872 | INFO | gapgpt.api | API connection successful.
+2026-12-07 23:12:38,900 | INFO | gapgpt | Application closed.
+2026-12-07 23:12:46,307 | INFO | gapgpt | Application starting...
+2026-12-07 23:12:46,344 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:12:46,344 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:12:46,345 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:12:46,715 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:13:03,031 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:13:03,826 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:13:03,836 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:13:04,740 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:13:04,953 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:13:05,772 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:13:05,791 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:13:05,806 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:13:07,758 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:13:07,767 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:15:15,985 | INFO | gapgpt | Application closed.
+2026-12-07 23:15:22,472 | INFO | gapgpt | Application starting...
+2026-12-07 23:15:22,509 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:15:22,510 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:15:22,510 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:16:39,402 | INFO | gapgpt | Application starting...
+2026-12-07 23:16:39,440 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:16:39,440 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:16:39,441 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:16:39,814 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:16:43,542 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 23:16:44,674 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:16:44,687 | INFO | gapgpt.api | API connection successful.
+2026-12-07 23:17:22,045 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:17:22,469 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:17:22,475 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:17:23,087 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:17:23,287 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:17:24,091 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:17:24,113 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:17:24,131 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:17:25,298 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:17:25,298 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:17:44,922 | INFO | gapgpt | Application closed.
+2026-12-07 23:25:39,077 | INFO | gapgpt | Application starting...
+2026-12-07 23:25:39,115 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:25:39,116 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:25:39,116 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:25:39,494 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:26:16,444 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:26:16,898 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:26:16,913 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:26:17,487 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:26:17,703 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:26:18,478 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:26:18,496 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:26:18,510 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:26:20,680 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:26:20,690 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:26:41,848 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 23:26:43,375 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:26:43,376 | INFO | gapgpt.api | API connection successful.
+2026-12-07 23:28:46,345 | INFO | gapgpt | Application closed.
+2026-12-07 23:28:52,856 | INFO | gapgpt | Application starting...
+2026-12-07 23:28:52,894 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:28:52,894 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:28:52,895 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:28:53,292 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:32:02,149 | INFO | gapgpt | Application closed.
+2026-12-07 23:32:08,427 | INFO | gapgpt | Application starting...
+2026-12-07 23:32:08,464 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:32:08,464 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:32:08,465 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:32:08,850 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:33:34,968 | INFO | gapgpt | Application closed.
+2026-12-07 23:33:38,249 | INFO | gapgpt | Application starting...
+2026-12-07 23:33:38,287 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:33:38,288 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:33:38,288 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:33:38,667 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:34:14,189 | INFO | gapgpt | Application closed.
+2026-12-07 23:34:45,119 | INFO | gapgpt | Application starting...
+2026-12-07 23:34:45,157 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:34:45,158 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:34:45,158 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:34:45,534 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:37:06,753 | INFO | gapgpt | Application closed.
+2026-12-07 23:37:13,374 | INFO | gapgpt | Application starting...
+2026-12-07 23:37:13,414 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:37:13,415 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:37:13,415 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:37:13,785 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:37:37,521 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:37:37,948 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:37:37,957 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:37:38,522 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:37:38,721 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:37:39,418 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:37:39,445 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:37:39,460 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:37:40,801 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:37:40,810 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:38:18,730 | INFO | gapgpt | Application closed.
+2026-12-07 23:40:07,756 | INFO | gapgpt | Application starting...
+2026-12-07 23:40:07,791 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:40:07,792 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:40:07,792 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:40:08,176 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:40:31,242 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:40:31,636 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:40:31,649 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:40:32,223 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:40:32,436 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:40:33,155 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:40:33,176 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:40:33,188 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:40:34,298 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:40:34,305 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:44:25,511 | INFO | gapgpt | Application closed.
+2026-12-07 23:44:56,535 | INFO | gapgpt | Application starting...
+2026-12-07 23:44:56,580 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:44:56,581 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:44:56,581 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:44:56,953 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:45:16,190 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:45:16,645 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:45:16,711 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:45:17,282 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:45:17,513 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:45:18,291 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:45:18,369 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:45:18,383 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:45:19,800 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:45:19,807 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:45:26,076 | INFO | gapgpt | Application closed.
+2026-12-07 23:48:15,001 | INFO | gapgpt | Application starting...
+2026-12-07 23:48:15,038 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:48:15,038 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:48:15,039 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:48:15,415 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:48:32,382 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:48:32,748 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:48:32,820 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:48:33,399 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:48:33,612 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:48:34,340 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:48:34,460 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:48:34,472 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:48:35,952 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:48:35,964 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:48:46,314 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:48:47,736 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:48:47,739 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:49:11,847 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:49:14,944 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:49:14,946 | INFO | gapgpt.api | Response received successfully.
+2026-12-07 23:50:29,735 | INFO | gapgpt | Application closed.
+2026-12-07 23:56:04,150 | INFO | gapgpt | Application starting...
+2026-12-07 23:56:04,188 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-07 23:56:04,188 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-07 23:56:04,189 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-07 23:56:04,561 | INFO | gapgpt | GUI initialized successfully.
+2026-12-07 23:56:09,085 | INFO | gapgpt.api | Testing API connection...
+2026-12-07 23:56:11,020 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:56:11,033 | INFO | gapgpt.api | API connection successful.
+2026-12-07 23:56:23,576 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-07 23:56:24,079 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:56:24,084 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-07 23:56:24,957 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 23:56:25,176 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 23:56:25,901 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-07 23:56:25,917 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-07 23:56:25,930 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-07 23:56:27,062 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 23:56:27,063 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 00:01:16,340 | INFO | gapgpt | Application starting...
+2026-12-08 00:01:16,375 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:01:16,375 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:01:16,376 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:01:16,749 | INFO | gapgpt | GUI initialized successfully.
+2026-12-08 00:01:30,980 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 00:01:31,327 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:01:31,333 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 00:01:31,893 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 00:01:32,096 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 00:01:32,881 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:01:32,905 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 00:01:32,921 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 00:01:34,433 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 00:01:34,440 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 00:03:01,582 | INFO | gapgpt | Application closed.
+2026-12-08 00:03:04,173 | INFO | gapgpt | Application starting...
+2026-12-08 00:03:04,208 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:03:04,208 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:03:04,209 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:03:04,585 | INFO | gapgpt | GUI initialized successfully.
+2026-12-08 00:03:17,569 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 00:03:17,889 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:03:17,901 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 00:03:18,481 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 00:03:19,077 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 00:03:19,769 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:03:19,793 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 00:03:19,811 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 00:03:22,675 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 00:03:22,684 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 00:07:30,215 | INFO | gapgpt | Application closed.
+2026-12-08 00:07:57,845 | INFO | gapgpt | Application starting...
+2026-12-08 00:07:57,883 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:07:57,883 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:07:57,884 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:07:58,270 | INFO | gapgpt | GUI initialized successfully.
+2026-12-08 00:08:17,358 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 00:08:17,779 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:08:17,789 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 00:08:18,959 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 00:08:19,161 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 00:08:19,999 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:08:20,021 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 00:08:20,035 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 00:08:21,392 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 00:08:21,400 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 00:08:21,410 | ERROR | gapgpt.gui | Markdown render failed, using plain text
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 366, in add_message
+    self.render_markdown(str(message), text_widget, start_index)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 180, in render_markdown
+    text_widget.insert(current_index + " line end", "\n")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\tkinter\__init__.py", line 4126, in insert
+    self.tk.call((self._w, 'insert', index, chars) + args)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: bad text index "14.0 line end"
+2026-12-08 00:08:30,454 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 00:08:32,076 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 00:08:32,078 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 00:08:32,086 | ERROR | gapgpt.gui | Markdown render failed, using plain text
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 366, in add_message
+    self.render_markdown(str(message), text_widget, start_index)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\Desktop\chat_bot\gui\chat_window.py", line 180, in render_markdown
+    text_widget.insert(current_index + " line end", "\n")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\tkinter\__init__.py", line 4126, in insert
+    self.tk.call((self._w, 'insert', index, chars) + args)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: bad text index "35.0 line end"
+2026-12-08 00:08:41,479 | INFO | gapgpt | Application closed.
+2026-12-08 00:21:43,470 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:21:43,470 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:21:43,471 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:22:58,682 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:22:58,682 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:22:58,683 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:24:30,240 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:24:30,241 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:24:30,241 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:24:31,418 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:24:31,419 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:24:31,419 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:24:32,226 | ERROR | nicegui | module 'nicegui.ui' has no attribute 'chat'
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_utils.py", line 104, in create_collapsing_task_group
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\middlewares.py", line 23, in dispatch
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\middlewares.py", line 13, in dispatch
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\gzip.py", line 79, in __call__
+    |     await responder(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\gzip.py", line 104, in __call__
+    |     await self.app(scope, receive, self.send_with_compression)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    |     await super().handle(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\routing.py", line 289, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 175, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 161, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 762, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     ...<3 lines>...
+    |     )
+    |     ^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\page.py", line 188, in decorated
+    |     return create_500_error_page(e, request)
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\page.py", line 149, in create_500_error_page
+    |     raise e
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\page.py", line 186, in decorated
+    |     result = func(*dec_args, **dec_kwargs)
+    |   File "C:\Users\Monarch-83\Desktop\chat_bot\main.py", line 91, in chat_page
+    |     chat = ui.chat(
+    |            ^^^^^^^
+    |   File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\ui.py", line 444, in __getattr__
+    |     raise AttributeError(f"module 'nicegui.ui' has no attribute {name!r}")
+    | AttributeError: module 'nicegui.ui' has no attribute 'chat'. Did you mean '.echart' instead of '.chat'?
+    +------------------------------------
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\middlewares.py", line 23, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\middlewares.py", line 13, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\gzip.py", line 79, in __call__
+    await responder(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\gzip.py", line 104, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\fastapi\routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\page.py", line 188, in decorated
+    return create_500_error_page(e, request)
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\page.py", line 149, in create_500_error_page
+    raise e
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\page.py", line 186, in decorated
+    result = func(*dec_args, **dec_kwargs)
+  File "C:\Users\Monarch-83\Desktop\chat_bot\main.py", line 91, in chat_page
+    chat = ui.chat(
+           ^^^^^^^
+  File "C:\Users\Monarch-83\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\nicegui\ui.py", line 444, in __getattr__
+    raise AttributeError(f"module 'nicegui.ui' has no attribute {name!r}")
+AttributeError: module 'nicegui.ui' has no attribute 'chat'. Did you mean '.echart' instead of '.chat'?
+2026-12-08 00:26:56,215 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:26:56,216 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:26:56,216 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:26:57,397 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:26:57,397 | INFO | gapgpt.knowledge | Loaded 3 documents from knowledge base.
+2026-12-08 00:26:57,398 | INFO | gapgpt.retriever | Loaded index with 7 chunks.
+2026-12-08 00:27:11,635 | INFO | gapgpt.knowledge | Saved 2 documents to knowledge base.
+2026-12-08 00:27:11,635 | INFO | gapgpt.knowledge | Removed document: شرکت.docx
+2026-12-08 00:27:18,135 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 00:27:18,629 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:27:18,638 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 00:27:19,569 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 00:27:20,167 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 00:27:21,164 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:27:21,198 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 00:27:21,522 | INFO | gapgpt.retriever | Rebuilt index with 6 chunks.
+2026-12-08 00:27:36,849 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 00:27:38,226 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 00:27:38,235 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 00:27:52,531 | INFO | gapgpt.knowledge | Saved 1 documents to knowledge base.
+2026-12-08 00:27:52,532 | INFO | gapgpt.knowledge | Removed document: New Text Document.txt
+2026-12-08 00:27:52,612 | INFO | gapgpt.retriever | Rebuilt index with 1 chunks.
+2026-12-08 00:27:53,473 | INFO | gapgpt.knowledge | Saved 0 documents to knowledge base.
+2026-12-08 00:27:53,474 | INFO | gapgpt.knowledge | Removed document: شرکت.pdf
+2026-12-08 00:27:53,476 | INFO | gapgpt.retriever | Rebuilt index with 0 chunks.
+2026-12-08 00:33:40,286 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:33:40,286 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:33:40,291 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:33:41,459 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:33:41,460 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:33:41,460 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:34:32,632 | ERROR | gapgpt | Upload error
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\main.py", line 1048, in on_upload
+    e.file.filename
+AttributeError: 'SmallFileUpload' object has no attribute 'filename'
+2026-12-08 00:35:23,144 | ERROR | gapgpt | Upload error
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\main.py", line 1048, in on_upload
+    e.file.filename
+AttributeError: 'SmallFileUpload' object has no attribute 'filename'
+2026-12-08 00:36:03,488 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:36:03,489 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:36:03,489 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:36:33,620 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:36:33,620 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:36:33,621 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:36:44,432 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:36:44,432 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:36:44,433 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:36:52,061 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:36:52,061 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:36:52,062 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:37:07,370 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:37:07,370 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:37:07,370 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:43:19,469 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:43:19,469 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:43:19,469 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:43:20,633 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:43:20,633 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:43:20,634 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:43:32,941 | ERROR | gapgpt | Upload error
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\main.py", line 255, in on_upload
+    filename = e.file.filename
+               ^^^^^^^^^^^^^^^
+AttributeError: 'SmallFileUpload' object has no attribute 'filename'
+2026-12-08 00:43:44,618 | ERROR | gapgpt | Upload error
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\main.py", line 255, in on_upload
+    filename = e.file.filename
+               ^^^^^^^^^^^^^^^
+AttributeError: 'SmallFileUpload' object has no attribute 'filename'
+2026-12-08 00:47:37,007 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:47:37,007 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:47:37,008 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:48:14,292 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:48:14,292 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:48:14,292 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:51:07,938 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:51:07,939 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:51:07,939 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:54:13,556 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:54:13,557 | INFO | gapgpt.knowledge | Loaded 0 documents from knowledge base.
+2026-12-08 00:54:13,557 | INFO | gapgpt.retriever | Loaded index with 0 chunks.
+2026-12-08 00:54:38,964 | INFO | gapgpt.knowledge | Saved 1 documents to knowledge base.
+2026-12-08 00:54:38,964 | INFO | gapgpt.knowledge | Added document: New Text Document.txt (5 chunks)
+2026-12-08 00:54:43,419 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 00:54:43,874 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:54:43,881 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 00:54:44,481 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 00:54:44,699 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 00:54:45,406 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 00:54:45,427 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 00:54:45,513 | INFO | gapgpt.retriever | Added 5 chunks to index.
+2026-12-08 00:54:45,514 | ERROR | monarch | Upload error
+Traceback (most recent call last):
+  File "C:\Users\Monarch-83\Desktop\chat_bot\main.py", line 105, in upload_file
+    return json.dumps({"success": True, "filename": filename, "chunks": doc["chunks_count"]})
+                                                                        ~~~^^^^^^^^^^^^^^^^
+KeyError: 'chunks_count'
+2026-12-08 00:59:46,152 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 00:59:46,158 | INFO | gapgpt.knowledge | Loaded 1 documents from knowledge base.
+2026-12-08 00:59:46,166 | INFO | gapgpt.retriever | Loaded index with 5 chunks.
+2026-12-08 00:59:57,235 | INFO | gapgpt.knowledge | Saved 2 documents to knowledge base.
+2026-12-08 00:59:57,235 | INFO | gapgpt.knowledge | Added document: New Text Document.txt (5 chunks)
+2026-12-08 01:00:01,709 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 01:00:02,276 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 01:00:02,289 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 01:00:02,935 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 01:00:03,211 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 01:00:04,001 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 01:00:04,027 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 01:00:04,120 | INFO | gapgpt.retriever | Added 5 chunks to index.
+2026-12-08 01:00:07,335 | INFO | gapgpt.knowledge | Saved 1 documents to knowledge base.
+2026-12-08 01:00:07,335 | INFO | gapgpt.knowledge | Removed document: New Text Document.txt
+2026-12-08 01:00:07,440 | INFO | gapgpt.retriever | Rebuilt index with 5 chunks.
+2026-12-08 01:00:10,705 | INFO | gapgpt.knowledge | Saved 0 documents to knowledge base.
+2026-12-08 01:00:10,705 | INFO | gapgpt.knowledge | Removed document: New Text Document.txt
+2026-12-08 01:00:10,706 | INFO | gapgpt.retriever | Rebuilt index with 0 chunks.
+2026-12-08 01:00:19,620 | INFO | gapgpt.knowledge | Saved 1 documents to knowledge base.
+2026-12-08 01:00:19,620 | INFO | gapgpt.knowledge | Added document: New Text Document.txt (5 chunks)
+2026-12-08 01:00:19,711 | INFO | gapgpt.retriever | Added 5 chunks to index.
+2026-12-08 01:00:24,079 | INFO | gapgpt.api | Testing API connection...
+2026-12-08 01:00:25,465 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:00:25,474 | INFO | gapgpt.api | API connection successful.
+2026-12-08 01:01:04,393 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 01:01:04,400 | INFO | gapgpt.knowledge | Loaded 1 documents from knowledge base.
+2026-12-08 01:01:04,402 | INFO | gapgpt.retriever | Loaded index with 5 chunks.
+2026-12-08 01:01:26,465 | INFO | gapgpt.api | Testing API connection...
+2026-12-08 01:01:28,293 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:01:28,296 | INFO | gapgpt.api | API connection successful.
+2026-12-08 01:02:15,590 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 01:02:15,590 | INFO | gapgpt.knowledge | Loaded 1 documents from knowledge base.
+2026-12-08 01:02:15,590 | INFO | gapgpt.retriever | Loaded index with 5 chunks.
+2026-12-08 01:02:18,523 | INFO | gapgpt.api | Testing API connection...
+2026-12-08 01:02:19,799 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:02:19,809 | INFO | gapgpt.api | API connection successful.
+2026-12-08 01:02:37,297 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 01:02:37,840 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 01:02:37,852 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 01:02:38,499 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 01:02:38,775 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 01:02:39,567 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 01:02:39,584 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 01:02:39,599 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 01:02:40,510 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:02:40,513 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 01:03:09,307 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 01:03:10,876 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:03:10,877 | INFO | gapgpt.api | Response received successfully.

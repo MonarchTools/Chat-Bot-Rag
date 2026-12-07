@@ -1,0 +1,7 @@
+openai
+python-dotenv
+PyPDF2
+python-docx
+openpyxl
+sentence-transformers
+faiss-cpu
