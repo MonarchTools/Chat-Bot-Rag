@@ -833,3 +833,48 @@ KeyError: 'chunks_count'
 2026-12-08 01:29:37,206 | INFO | gapgpt.api | Sending request to GapGPT...
 2026-12-08 01:29:39,175 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
 2026-12-08 01:29:39,177 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 14:39:26,613 | INFO | gapgpt.api | GapGPT Client initialized with model: gpt-4o
+2026-12-08 14:39:26,636 | INFO | gapgpt.knowledge | Loaded 1 documents from knowledge base.
+2026-12-08 14:39:26,647 | INFO | gapgpt.retriever | Loaded index with 5 chunks.
+2026-12-08 14:39:58,145 | INFO | gapgpt.knowledge | Saved 2 documents to knowledge base.
+2026-12-08 14:39:58,145 | INFO | gapgpt.knowledge | Added document: پایان نامه .docx (1 chunks, tags: ['فنی', 'مالی', 'اداری', 'آموزشی'])
+2026-12-08 14:40:16,053 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-08 14:40:37,830 | WARNING | huggingface_hub.hf_api | Could not reach the Hub ([WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond). Using cached commit hash for 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'.
+2026-12-08 14:40:37,850 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+2026-12-08 14:40:38,831 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 14:40:39,040 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 14:40:39,802 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 "HTTP/1.1 200 OK"
+2026-12-08 14:40:39,836 | INFO | gapgpt.retriever | Loaded sentence transformer model.
+2026-12-08 14:40:39,961 | INFO | gapgpt.retriever | Added 1 chunks to index.
+2026-12-08 14:41:00,909 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 14:41:02,545 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:41:02,557 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 14:41:02,717 | INFO | gapgpt.stats | Query recorded: عنوان پایان نامه من چیه...
+2026-12-08 14:42:01,624 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 14:42:04,845 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:42:04,848 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 14:42:05,267 | INFO | gapgpt.stats | Query recorded: اسم شرکت چیه...
+2026-12-08 14:42:35,168 | INFO | gapgpt.knowledge | Saved 1 documents to knowledge base.
+2026-12-08 14:42:35,169 | INFO | gapgpt.knowledge | Removed document: New Text Document.txt
+2026-12-08 14:42:35,213 | INFO | gapgpt.retriever | Rebuilt index with 1 chunks.
+2026-12-08 14:42:38,807 | INFO | gapgpt.knowledge | Saved 0 documents to knowledge base.
+2026-12-08 14:42:38,808 | INFO | gapgpt.knowledge | Removed document: پایان نامه .docx
+2026-12-08 14:42:38,811 | INFO | gapgpt.retriever | Rebuilt index with 0 chunks.
+2026-12-08 14:42:49,179 | INFO | gapgpt.api | Testing API connection...
+2026-12-08 14:42:50,340 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:42:50,346 | INFO | gapgpt.api | API connection successful.
+2026-12-08 15:16:51,027 | INFO | gapgpt.knowledge | Saved 1 documents to knowledge base.
+2026-12-08 15:16:51,027 | INFO | gapgpt.knowledge | Added document: RAG_Test_Knowledge_Base_FA.txt (54 chunks, tags: ['فنی', 'مالی', 'اداری', 'آموزشی'])
+2026-12-08 15:16:51,856 | INFO | gapgpt.retriever | Added 54 chunks to index.
+2026-12-08 15:18:11,971 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 15:18:14,155 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 15:18:14,158 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 15:18:14,178 | INFO | gapgpt.stats | Query recorded: - آفتاب‌گستر چه سالی تأسیس شده؟...
+2026-12-08 15:18:38,241 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 15:18:41,758 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 15:18:41,759 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 15:18:41,761 | INFO | gapgpt.stats | Query recorded: - تفاوت ابرنما و دیدبان چیست؟...
+2026-12-08 15:19:22,776 | INFO | gapgpt.api | Sending request to GapGPT...
+2026-12-08 15:19:25,163 | INFO | httpx2 | HTTP Request: POST https://api.gapgpt.ir/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 15:19:25,166 | INFO | gapgpt.api | Response received successfully.
+2026-12-08 15:19:25,190 | INFO | gapgpt.stats | Query recorded: - اگر مشتری اشتراک حرفه‌ای را یک‌ساله بخرد چقدر تخ...

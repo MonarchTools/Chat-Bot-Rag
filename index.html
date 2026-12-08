@@ -5,19 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monarch-Chat</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <header class="app-header">
         <div class="header-right">
             <span class="logo">👑</span>
             <h1>Monarch-Chat</h1>
-            <span class="version">v1.0</span>
+            <span class="version">v1.1</span>
         </div>
         <div class="header-left">
             <span id="status" class="status disconnected">● Disconnected</span>
             <button onclick="showPage('chat')" class="btn btn-secondary">🏠 چت</button>
             <button onclick="testConnection()" class="btn btn-primary">بررسی اتصال</button>
             <button onclick="showPage('knowledge')" class="btn btn-secondary">📚 پایگاه دانش</button>
+            <button onclick="showPage('stats')" class="btn btn-secondary">📊 آمار</button>
             <button onclick="showPage('settings')" class="btn btn-secondary">⚙️ تنظیمات</button>
         </div>
     </header>
@@ -48,7 +50,8 @@
         <div class="knowledge-container">
             <div class="upload-section">
                 <h2>📤 افزودن فایل جدید</h2>
-                <p class="hint">فرمت‌های پشتیبانی: PDF, Word (.docx), Excel (.xlsx), TXT</p>
+                <p class="hint">فرمت‌های پشتیبانی: PDF, Word (.docx), Excel (.xlsx), TXT<br>
+                🏷️ دسته‌بندی خودکار: فنی، مالی، اداری، آموزشی، عمومی</p>
                 <div class="upload-zone" id="upload-zone">
                     <input type="file" id="file-input" accept=".pdf,.docx,.xlsx,.txt" onchange="handleFileSelect(event)" style="display: none">
                     <div class="upload-content" onclick="document.getElementById('file-input').click()">
@@ -58,10 +61,68 @@
                 </div>
                 <div id="upload-status" class="upload-status"></div>
             </div>
+
             <div class="documents-section">
                 <h2>📋 اسناد موجود در پایگاه دانش</h2>
+                <div class="filter-bar">
+                    <span>فیلتر بر اساس تگ:</span>
+                    <select id="tag-filter" onchange="loadDocuments()">
+                        <option value="all">همه</option>
+                    </select>
+                </div>
                 <div id="documents-list" class="documents-list">
                     <p class="empty-text">در حال بارگذاری...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Stats Page -->
+    <main id="page-stats" class="page">
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">کل پرسش‌ها</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="stat-found">0</div>
+                    <div class="stat-label">پاسخ از اسناد</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-value" id="stat-no-context">0</div>
+                    <div class="stat-label">بدون پاسخ</div>
+                </div>
+                <div class="stat-card like">
+                    <div class="stat-icon">👍</div>
+                    <div class="stat-value" id="stat-likes">0</div>
+                    <div class="stat-label">پسندیده</div>
+                </div>
+                <div class="stat-card dislike">
+                    <div class="stat-icon">👎</div>
+                    <div class="stat-value" id="stat-dislikes">0</div>
+                    <div class="stat-label">نپسندیده</div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="stat-accuracy">0%</div>
+                    <div class="stat-label">دقت پاسخ</div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>📊 پرسش‌های ۷ روز اخیر</h3>
+                    <canvas id="dailyChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>🏆 محبوب‌ترین سؤالات</h3>
+                    <div id="top-questions" class="top-questions">
+                        <p class="empty-text">هنوز داده‌ای ثبت نشده است.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -73,7 +134,6 @@
             <div class="settings-card">
                 <h2>⚙️ تنظیمات RAG</h2>
                 <p class="hint">این تنظیمات روی کیفیت پاسخ‌دهی تأثیر می‌گذارند. تغییرات نیاز به ری‌استارت برنامه دارد.</p>
-
                 <div class="form-group">
                     <label>اندازه قطعه (کاراکتر)</label>
                     <input type="number" id="chunk-size" value="500" min="100" max="2000" step="50">
@@ -86,17 +146,29 @@
                     <label>آستانه شباهت (0.0 تا 1.0)</label>
                     <input type="number" id="threshold" value="0.25" min="0" max="1" step="0.05">
                 </div>
-
                 <div class="info-box">
                     <strong>🔑 اطلاعات API:</strong><br>
                     کلید API و آدرس سرور از فایل <code>config.py</code> خوانده می‌شوند.
                     برای تغییر، فایل را با ویرایشگر متن باز کن.
                 </div>
-
                 <button onclick="saveSettings()" class="btn btn-success btn-block">💾 ذخیره تنظیمات RAG</button>
             </div>
         </div>
     </main>
+
+    <!-- Source Preview Modal -->
+    <div id="source-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">📄 متن منبع</h3>
+                <button onclick="closeModal()" class="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-tags" class="modal-tags"></div>
+                <div id="modal-text" class="modal-text"></div>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
