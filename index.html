@@ -125,6 +125,12 @@
                     </div>
                 </div>
             </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="clearStats()" class="btn btn-danger" style="padding: 10px 24px;">
+                    🗑 پاک کردن تمام آمار
+                </button>
+            </div>
         </div>
     </main>
 
@@ -132,8 +138,33 @@
     <main id="page-settings" class="page">
         <div class="settings-container">
             <div class="settings-card">
+                <h2>🔑 تنظیمات API</h2>
+                <p class="hint">این تنظیمات در فایل settings.json ذخیره می‌شوند و نیازی به ویرایش config.py نیست.</p>
+                
+                <div class="form-group">
+                    <label>کلید API</label>
+                    <input type="password" id="api-key" value="" placeholder="sk-...">
+                </div>
+                <div class="form-group">
+                    <label>آدرس API</label>
+                    <input type="text" id="base-url" value="https://api.gapgpt.ir/v1">
+                </div>
+                <div class="form-group">
+                    <label>مدل</label>
+                    <input type="text" id="model" value="gpt-4o">
+                </div>
+                
+                <div class="info-box">
+                    <strong>💡 نکته:</strong> پس از ذخیره تنظیمات API، برنامه به صورت خودکار ری‌لود می‌شود.
+                </div>
+                
+                <button onclick="saveApiSettings()" class="btn btn-primary btn-block">💾 ذخیره تنظیمات API</button>
+                
+                <hr style="border-color: #333; margin: 24px 0;">
+                
                 <h2>⚙️ تنظیمات RAG</h2>
                 <p class="hint">این تنظیمات روی کیفیت پاسخ‌دهی تأثیر می‌گذارند. تغییرات نیاز به ری‌استارت برنامه دارد.</p>
+                
                 <div class="form-group">
                     <label>اندازه قطعه (کاراکتر)</label>
                     <input type="number" id="chunk-size" value="500" min="100" max="2000" step="50">
@@ -146,11 +177,7 @@
                     <label>آستانه شباهت (0.0 تا 1.0)</label>
                     <input type="number" id="threshold" value="0.25" min="0" max="1" step="0.05">
                 </div>
-                <div class="info-box">
-                    <strong>🔑 اطلاعات API:</strong><br>
-                    کلید API و آدرس سرور از فایل <code>config.py</code> خوانده می‌شوند.
-                    برای تغییر، فایل را با ویرایشگر متن باز کن.
-                </div>
+                
                 <button onclick="saveSettings()" class="btn btn-success btn-block">💾 ذخیره تنظیمات RAG</button>
             </div>
         </div>

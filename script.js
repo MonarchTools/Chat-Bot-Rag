@@ -5,8 +5,9 @@ function showPage(pageName) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const target = document.getElementById('page-' + pageName);
     if (target) target.classList.add('active');
-    if (pageName === 'knowledge') loadDocuments();
+    if (pageName === 'knowledge') { loadDocuments(); loadTags(); }
     if (pageName === 'stats') loadStats();
+    if (pageName === 'settings') loadApiSettings();
 }
 
 // Chat
@@ -65,7 +66,6 @@ function addMessage(type, sender, content, isMarkdown, queryIndex) {
     contentDiv.className = 'message-content';
 
     if (isMarkdown) {
-        // تبدیل لینک‌های source:doc_id:chunk به لینک قابل کلیک
         let processed = content.replace(/\n/g, '<br>');
         processed = processed.replace(
             /\[👁 مشاهده\]\(source:([^:]+):(\d+)\)/g,
@@ -79,7 +79,6 @@ function addMessage(type, sender, content, isMarkdown, queryIndex) {
     messageDiv.appendChild(header);
     messageDiv.appendChild(contentDiv);
 
-    // دکمه‌های feedback برای پاسخ دستیار
     if (type === 'assistant' && queryIndex !== undefined) {
         const feedbackBar = document.createElement('div');
         feedbackBar.className = 'feedback-bar';
@@ -323,7 +322,6 @@ async function loadStats() {
             : 0;
         document.getElementById('stat-accuracy').textContent = accuracy + '%';
 
-        // Top questions
         const topDiv = document.getElementById('top-questions');
         if (s.top_questions && s.top_questions.length > 0) {
             topDiv.innerHTML = s.top_questions.map((item, i) => `
@@ -337,7 +335,6 @@ async function loadStats() {
             topDiv.innerHTML = '<p class="empty-text">هنوز داده‌ای ثبت نشده است.</p>';
         }
 
-        // Daily chart
         renderDailyChart(s.daily);
     } catch (error) {
         console.error('Load stats error:', error);
@@ -384,6 +381,24 @@ function renderDailyChart(daily) {
     });
 }
 
+// Clear Stats
+async function clearStats() {
+    if (!confirm('⚠️ آیا مطمئن هستید که می‌خواهید تمام آمار پاک شود؟\nاین عمل قابل بازگشت نیست.')) return;
+    
+    try {
+        const result = await pywebview.api.clear_stats();
+        const data = JSON.parse(result);
+        if (data.success) {
+            alert('✅ آمار با موفقیت پاک شد.');
+            loadStats();
+        } else {
+            alert('❌ خطا: ' + data.error);
+        }
+    } catch (error) {
+        alert('❌ خطا در پاک کردن: ' + error);
+    }
+}
+
 // Settings
 async function saveSettings() {
     const chunkSize = document.getElementById('chunk-size').value;
@@ -395,6 +410,44 @@ async function saveSettings() {
         const data = JSON.parse(result);
         if (data.success) {
             alert('✅ تنظیمات RAG ذخیره شد.\nبرای اعمال تغییرات، برنامه را ری‌استارت کن.');
+        } else {
+            alert('❌ خطا: ' + data.error);
+        }
+    } catch (error) {
+        alert('❌ خطا در ذخیره: ' + error);
+    }
+}
+
+// API Settings
+async function loadApiSettings() {
+    try {
+        const result = await pywebview.api.get_api_settings();
+        const data = JSON.parse(result);
+        if (data.success) {
+            document.getElementById('api-key').value = data.settings.api_key || '';
+            document.getElementById('base-url').value = data.settings.base_url || '';
+            document.getElementById('model').value = data.settings.model || '';
+        }
+    } catch (error) {
+        console.error('Load API settings error:', error);
+    }
+}
+
+async function saveApiSettings() {
+    const apiKey = document.getElementById('api-key').value.trim();
+    const baseUrl = document.getElementById('base-url').value.trim();
+    const model = document.getElementById('model').value.trim();
+
+    if (!apiKey) {
+        alert('❌ کلید API نمی‌تواند خالی باشد.');
+        return;
+    }
+
+    try {
+        const result = await pywebview.api.save_api_settings(apiKey, baseUrl, model);
+        const data = JSON.parse(result);
+        if (data.success) {
+            alert('✅ تنظیمات API ذخیره شد.\nبرنامه را ری‌استارت کن تا تغییرات اعمال شود.');
         } else {
             alert('❌ خطا: ' + data.error);
         }

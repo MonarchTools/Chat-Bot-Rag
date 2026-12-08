@@ -102,5 +102,7 @@ class StatsManager:
         }
 
     def clear(self):
+        """پاک کردن تمام آمار."""
         self.stats = {"queries": []}
         self._save()
+        logger.info("Stats cleared.")

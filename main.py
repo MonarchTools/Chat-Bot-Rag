@@ -1,6 +1,6 @@
 """
 Monarch-Chat - PyWebView Version
-With RAG improvements: source preview, auto-tagging, usage stats.
+With RAG improvements: source preview, auto-tagging, usage stats, API settings via UI.
 """
 import json
 import logging
@@ -11,6 +11,7 @@ from pathlib import Path
 from config import (
     APP_DIR, DOCUMENTS_DIR, DATA_DIR, LOGS_DIR,
     VECTOR_DB_PATH, TOP_K, SIMILARITY_THRESHOLD,
+    SETTINGS_FILE,
 )
 from core.api_client import GapGPTClient
 from core.chat_manager import ChatManager
@@ -23,6 +24,7 @@ APP_NAME = "Monarch-Chat"
 APP_VERSION = "1.1.0"
 BASE_DIR = Path(__file__).resolve().parent
 
+# Setup
 LOGS_DIR.mkdir(exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
@@ -35,13 +37,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger("monarch")
 
+# Initialize core components
 api_client = GapGPTClient()
 chat_manager = ChatManager()
 prompt_manager = PromptManager()
 knowledge_manager = KnowledgeManager(DOCUMENTS_DIR, DATA_DIR)
 retriever = Retriever(VECTOR_DB_PATH, TOP_K, SIMILARITY_THRESHOLD)
-stats_manager = StatsManager(DATA_DIR)  # ⭐ جدید
+stats_manager = StatsManager(DATA_DIR)
 
+# Auto-rebuild index
 all_chunks = knowledge_manager.get_all_chunks()
 if all_chunks and retriever.embeddings.shape[0] == 0:
     logger.info("Rebuilding index from existing knowledge base...")
@@ -72,19 +76,23 @@ class Api:
                     "answer": "⚠️ هیچ سند مرتبطی در پایگاه دانش پیدا نشد.\nبرای پاسخ دقیق‌تر، فایل را از بخش «پایگاه دانش» اضافه کنید.",
                     "sources": [],
                     "no_context": True,
-                    "query_index": len(stats_manager.stats["queries"]) - 1,
+                    "query_index": max(0, len(stats_manager.stats["queries"]) - 1),
                 })
 
-            messages = prompt_manager.build_messages(question, chat_manager.history, context)
+            messages = prompt_manager.build_messages(
+                question, chat_manager.history, context
+            )
             answer = api_client.send_message(messages)
 
             if sources:
                 src_text = "\n\n**📚 منابع استفاده‌شده:**\n"
                 for s in sources:
+                    doc_id = s.get("doc_id", "")
+                    chunk_index = s.get("chunk_index", 0)
                     src_text += (
                         f"- **{s['filename']}** "
-                        f"(بخش {s['chunk_index']}, امتیاز {s['score']:.2f}) "
-                        f"[👁 مشاهده](source:{s.get('doc_id', '')}:{s['chunk_index']})\n"
+                        f"(بخش {chunk_index}, امتیاز {s['score']:.2f}) "
+                        f"[👁 مشاهده](source:{doc_id}:{chunk_index})\n"
                     )
                 answer += src_text
 
@@ -103,7 +111,6 @@ class Api:
             return json.dumps({"success": False, "error": str(e)})
 
     def record_feedback(self, query_index, feedback):
-        """ثبت بازخورد کاربر."""
         try:
             stats_manager.record_feedback(int(query_index), feedback)
             return json.dumps({"success": True})
@@ -116,10 +123,13 @@ class Api:
             content = base64.b64decode(content_base64)
             save_path = DOCUMENTS_DIR / filename
             save_path.write_bytes(content)
+
             doc = knowledge_manager.add_document(save_path)
             retriever.add_chunks(doc["chunks"])
+
             chunks_count = len(doc.get("chunks", []))
             tags = doc.get("tags", ["عمومی"])
+
             return json.dumps({
                 "success": True,
                 "filename": filename,
@@ -157,7 +167,6 @@ class Api:
             return json.dumps({"success": False, "error": str(e)})
 
     def get_source_content(self, doc_id, chunk_index):
-        """دریافت متن chunk برای نمایش در modal."""
         try:
             result = knowledge_manager.get_chunk_content(doc_id, int(chunk_index))
             return json.dumps(result)
@@ -165,11 +174,49 @@ class Api:
             return json.dumps({"success": False, "error": str(e)})
 
     def get_stats(self):
-        """دریافت آمار استفاده."""
         try:
             summary = stats_manager.get_summary()
             return json.dumps({"success": True, "stats": summary})
         except Exception as e:
+            return json.dumps({"success": False, "error": str(e)})
+
+    def clear_stats(self):
+        try:
+            stats_manager.clear()
+            return json.dumps({"success": True})
+        except Exception as e:
+            return json.dumps({"success": False, "error": str(e)})
+
+    def get_api_settings(self):
+        try:
+            if SETTINGS_FILE.exists():
+                settings = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
+            else:
+                settings = {
+                    "api_key": "",
+                    "base_url": "https://api.gapgpt.ir/v1",
+                    "model": "gpt-4o",
+                }
+            return json.dumps({"success": True, "settings": settings})
+        except Exception as e:
+            return json.dumps({"success": False, "error": str(e)})
+
+    def save_api_settings(self, api_key, base_url, model):
+        try:
+            settings = {
+                "api_key": api_key,
+                "base_url": base_url,
+                "model": model,
+            }
+            SETTINGS_FILE.write_text(
+                json.dumps(settings, ensure_ascii=False, indent=2),
+                encoding="utf-8"
+            )
+            api_client.reload()
+            logger.info(f"API settings saved: model={model}")
+            return json.dumps({"success": True})
+        except Exception as e:
+            logger.exception("Save API settings error")
             return json.dumps({"success": False, "error": str(e)})
 
     def save_rag_settings(self, chunk_size, top_k, threshold):
@@ -177,11 +224,26 @@ class Api:
             config_path = APP_DIR / "config.py"
             content = config_path.read_text(encoding="utf-8")
             import re
-            content = re.sub(r'CHUNK_SIZE\s*=\s*\d+', f'CHUNK_SIZE = {int(chunk_size)}', content)
-            content = re.sub(r'TOP_K\s*=\s*\d+', f'TOP_K = {int(top_k)}', content)
-            content = re.sub(r'SIMILARITY_THRESHOLD\s*=\s*[\d.]+', f'SIMILARITY_THRESHOLD = {float(threshold)}', content)
+            content = re.sub(
+                r'CHUNK_SIZE\s*=\s*\d+',
+                f'CHUNK_SIZE = {int(chunk_size)}',
+                content
+            )
+            content = re.sub(
+                r'TOP_K\s*=\s*\d+',
+                f'TOP_K = {int(top_k)}',
+                content
+            )
+            content = re.sub(
+                r'SIMILARITY_THRESHOLD\s*=\s*[\d.]+',
+                f'SIMILARITY_THRESHOLD = {float(threshold)}',
+                content
+            )
             config_path.write_text(content, encoding="utf-8")
-            logger.info(f"RAG settings saved: chunk={chunk_size}, top_k={top_k}, threshold={threshold}")
+            logger.info(
+                f"RAG settings saved: chunk={chunk_size}, "
+                f"top_k={top_k}, threshold={threshold}"
+            )
             return json.dumps({"success": True})
         except Exception as e:
             logger.exception("Save RAG settings error")
